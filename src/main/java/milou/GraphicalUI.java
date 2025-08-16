@@ -21,7 +21,7 @@ public class GraphicalUI {
     private void initializeUI() {
         mainFrame = new JFrame("Milou Email Client");
         mainFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        mainFrame.setSize(700, 500); // اندازه صفحه طبق درخواست قبلی
+        mainFrame.setSize(900, 900); // اندازه صفحه طبق درخواست قبلی
         mainFrame.setLocationRelativeTo(null);
         mainFrame.setLayout(new BorderLayout());
         mainFrame.getContentPane().setBackground(new Color(245, 245, 245)); // پس‌زمینه سفید مایل به خاکستری

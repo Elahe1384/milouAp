@@ -10,7 +10,7 @@
         <property name="hibernate.connection.driver_class">org.mariadb.jdbc.Driver</property>
         <property name="hibernate.connection.url">jdbc:mariadb://localhost:3306/finalMilou</property>
         <property name="hibernate.connection.username">root</property>
-        <property name="hibernate.connection.password">your_password</property>
+        <property name="hibernate.connection.password"></property>
 
         <!-- دیالکت برای MariaDB -->
         <property name="hibernate.dialect">org.hibernate.dialect.MariaDBDialect</property>
