@@ -1,10 +1,10 @@
-package milou;
+package aut.ap;
+import milou.*;
 
 public class Main {
     public static void main(String[] args) {
-        AuthService authService = new AuthService();
-        EmailService emailService = new EmailService(authService);
-        GraphicalUI graphicalUI = new GraphicalUI(authService, emailService);
-        graphicalUI.start();
+        Services services = new Services();
+        GraphicalUI gui = new GraphicalUI(services);
+        gui.start();
     }
 }
