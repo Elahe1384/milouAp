@@ -11,7 +11,7 @@ public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id")
-    private Integer id;  // تغییر به Integer برای سازگاری با AUTO_INCREMENT
+    private Integer id;
 
     @Column(name = "name", nullable = false)
     private String name;
@@ -22,16 +22,16 @@ public class User {
     @Column(name = "password", nullable = false)
     private String password;
 
-    @Column(name = "read_emails")
-    private String readEmailsStr;  // ذخیره لیست به صورت String با کاما جدا شده (e.g., "id1,id2,id3")
+    @Column(name = "read_emails", columnDefinition = "TEXT")
+    private String readEmailsStr;
 
-    public User() {}  // سازنده خالی برای Hibernate الزامی است
+    public User() {}
 
     public User(String name, String email, String password) {
         this.name = name;
         this.email = Utils.formatEmail(email);
         this.password = password;
-        this.readEmailsStr = "";  // لیست خالی
+        this.readEmailsStr = "";
     }
 
     // Getters and setters

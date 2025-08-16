@@ -17,14 +17,13 @@ public class GraphicalUI {
         initializeUI();
     }
 
-
     private void initializeUI() {
         mainFrame = new JFrame("Milou Email Client");
         mainFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        mainFrame.setSize(900, 900); // اندازه صفحه طبق درخواست قبلی
+        mainFrame.setSize(1000, 800);
         mainFrame.setLocationRelativeTo(null);
         mainFrame.setLayout(new BorderLayout());
-        mainFrame.getContentPane().setBackground(new Color(245, 245, 245)); // پس‌زمینه سفید مایل به خاکستری
+        mainFrame.getContentPane().setBackground(new Color(245, 245, 245));
         showAuthPanel();
         mainFrame.setVisible(true);
     }
@@ -32,13 +31,13 @@ public class GraphicalUI {
     private void showAuthPanel() {
         JPanel authPanel = new JPanel();
         authPanel.setLayout(new BoxLayout(authPanel, BoxLayout.Y_AXIS));
-        authPanel.setBackground(new Color(50, 50, 50)); // خاکستری تیره
-        authPanel.setBorder(new EmptyBorder(30, 30, 30, 30));
+        authPanel.setBackground(new Color(50, 50, 50));
+        authPanel.setBorder(new EmptyBorder(50, 50, 50, 50));
 
         JLabel welcomeLabel = new JLabel("Milou Email Client");
         welcomeLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
         welcomeLabel.setForeground(Color.WHITE);
-        welcomeLabel.setFont(new Font("Segoe UI", Font.BOLD, 18));
+        welcomeLabel.setFont(new Font("Segoe UI", Font.BOLD, 28));
 
         JButton loginButton = createStyledButton("Login", e -> showLoginPanel());
         JButton signupButton = createStyledButton("Sign Up", e -> showSignupPanel());
@@ -46,11 +45,11 @@ public class GraphicalUI {
 
         authPanel.add(Box.createVerticalGlue());
         authPanel.add(welcomeLabel);
-        authPanel.add(Box.createRigidArea(new Dimension(0, 20)));
+        authPanel.add(Box.createRigidArea(new Dimension(0, 40)));
         authPanel.add(loginButton);
-        authPanel.add(Box.createRigidArea(new Dimension(0, 10)));
+        authPanel.add(Box.createRigidArea(new Dimension(0, 20)));
         authPanel.add(signupButton);
-        authPanel.add(Box.createRigidArea(new Dimension(0, 10)));
+        authPanel.add(Box.createRigidArea(new Dimension(0, 20)));
         authPanel.add(quitButton);
         authPanel.add(Box.createVerticalGlue());
 
@@ -64,23 +63,23 @@ public class GraphicalUI {
         JPanel loginPanel = new JPanel();
         loginPanel.setLayout(new BoxLayout(loginPanel, BoxLayout.Y_AXIS));
         loginPanel.setBackground(new Color(50, 50, 50));
-        loginPanel.setBorder(new EmptyBorder(30, 30, 30, 30));
+        loginPanel.setBorder(new EmptyBorder(50, 50, 50, 50));
 
         JLabel emailLabel = new JLabel("Email:");
         emailLabel.setForeground(Color.WHITE);
-        emailLabel.setFont(new Font("Segoe UI", Font.PLAIN, 16));
+        emailLabel.setFont(new Font("Segoe UI", Font.PLAIN, 20));
         emailLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
         JTextField emailField = new JTextField();
-        emailField.setFont(new Font("Segoe UI", Font.PLAIN, 16));
-        emailField.setMaximumSize(new Dimension(300, 30));
+        emailField.setFont(new Font("Segoe UI", Font.PLAIN, 20));
+        emailField.setMaximumSize(new Dimension(500, 50));
 
         JLabel passwordLabel = new JLabel("Password:");
         passwordLabel.setForeground(Color.WHITE);
-        passwordLabel.setFont(new Font("Segoe UI", Font.PLAIN, 16));
+        passwordLabel.setFont(new Font("Segoe UI", Font.PLAIN, 20));
         passwordLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
         JPasswordField passwordField = new JPasswordField();
-        passwordField.setFont(new Font("Segoe UI", Font.PLAIN, 16));
-        passwordField.setMaximumSize(new Dimension(300, 30));
+        passwordField.setFont(new Font("Segoe UI", Font.PLAIN, 20));
+        passwordField.setMaximumSize(new Dimension(500, 50));
 
         JButton loginButton = createStyledButton("Login", e -> {
             try {
@@ -103,15 +102,15 @@ public class GraphicalUI {
 
         loginPanel.add(Box.createVerticalGlue());
         loginPanel.add(emailLabel);
-        loginPanel.add(Box.createRigidArea(new Dimension(0, 10)));
-        loginPanel.add(emailField);
-        loginPanel.add(Box.createRigidArea(new Dimension(0, 10)));
-        loginPanel.add(passwordLabel);
-        loginPanel.add(Box.createRigidArea(new Dimension(0, 10)));
-        loginPanel.add(passwordField);
         loginPanel.add(Box.createRigidArea(new Dimension(0, 20)));
+        loginPanel.add(emailField);
+        loginPanel.add(Box.createRigidArea(new Dimension(0, 20)));
+        loginPanel.add(passwordLabel);
+        loginPanel.add(Box.createRigidArea(new Dimension(0, 20)));
+        loginPanel.add(passwordField);
+        loginPanel.add(Box.createRigidArea(new Dimension(0, 40)));
         loginPanel.add(loginButton);
-        loginPanel.add(Box.createRigidArea(new Dimension(0, 10)));
+        loginPanel.add(Box.createRigidArea(new Dimension(0, 20)));
         loginPanel.add(backButton);
         loginPanel.add(Box.createVerticalGlue());
 
@@ -125,31 +124,31 @@ public class GraphicalUI {
         JPanel signupPanel = new JPanel();
         signupPanel.setLayout(new BoxLayout(signupPanel, BoxLayout.Y_AXIS));
         signupPanel.setBackground(new Color(50, 50, 50));
-        signupPanel.setBorder(new EmptyBorder(30, 30, 30, 30));
+        signupPanel.setBorder(new EmptyBorder(50, 50, 50, 50));
 
         JLabel nameLabel = new JLabel("Name:");
         nameLabel.setForeground(Color.WHITE);
-        nameLabel.setFont(new Font("Segoe UI", Font.PLAIN, 16));
+        nameLabel.setFont(new Font("Segoe UI", Font.PLAIN, 20));
         nameLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
         JTextField nameField = new JTextField();
-        nameField.setFont(new Font("Segoe UI", Font.PLAIN, 16));
-        nameField.setMaximumSize(new Dimension(300, 30));
+        nameField.setFont(new Font("Segoe UI", Font.PLAIN, 20));
+        nameField.setMaximumSize(new Dimension(500, 50));
 
         JLabel emailLabel = new JLabel("Email:");
         emailLabel.setForeground(Color.WHITE);
-        emailLabel.setFont(new Font("Segoe UI", Font.PLAIN, 16));
+        emailLabel.setFont(new Font("Segoe UI", Font.PLAIN, 20));
         emailLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
         JTextField emailField = new JTextField();
-        emailField.setFont(new Font("Segoe UI", Font.PLAIN, 16));
-        emailField.setMaximumSize(new Dimension(300, 30));
+        emailField.setFont(new Font("Segoe UI", Font.PLAIN, 20));
+        emailField.setMaximumSize(new Dimension(500, 50));
 
         JLabel passwordLabel = new JLabel("Password:");
         passwordLabel.setForeground(Color.WHITE);
-        passwordLabel.setFont(new Font("Segoe UI", Font.PLAIN, 16));
+        passwordLabel.setFont(new Font("Segoe UI", Font.PLAIN, 20));
         passwordLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
         JPasswordField passwordField = new JPasswordField();
-        passwordField.setFont(new Font("Segoe UI", Font.PLAIN, 16));
-        passwordField.setMaximumSize(new Dimension(300, 30));
+        passwordField.setFont(new Font("Segoe UI", Font.PLAIN, 20));
+        passwordField.setMaximumSize(new Dimension(500, 50));
 
         JButton signupButton = createStyledButton("Sign Up", e -> {
             try {
@@ -168,19 +167,19 @@ public class GraphicalUI {
 
         signupPanel.add(Box.createVerticalGlue());
         signupPanel.add(nameLabel);
-        signupPanel.add(Box.createRigidArea(new Dimension(0, 10)));
-        signupPanel.add(nameField);
-        signupPanel.add(Box.createRigidArea(new Dimension(0, 10)));
-        signupPanel.add(emailLabel);
-        signupPanel.add(Box.createRigidArea(new Dimension(0, 10)));
-        signupPanel.add(emailField);
-        signupPanel.add(Box.createRigidArea(new Dimension(0, 10)));
-        signupPanel.add(passwordLabel);
-        signupPanel.add(Box.createRigidArea(new Dimension(0, 10)));
-        signupPanel.add(passwordField);
         signupPanel.add(Box.createRigidArea(new Dimension(0, 20)));
+        signupPanel.add(nameField);
+        signupPanel.add(Box.createRigidArea(new Dimension(0, 20)));
+        signupPanel.add(emailLabel);
+        signupPanel.add(Box.createRigidArea(new Dimension(0, 20)));
+        signupPanel.add(emailField);
+        signupPanel.add(Box.createRigidArea(new Dimension(0, 20)));
+        signupPanel.add(passwordLabel);
+        signupPanel.add(Box.createRigidArea(new Dimension(0, 20)));
+        signupPanel.add(passwordField);
+        signupPanel.add(Box.createRigidArea(new Dimension(0, 40)));
         signupPanel.add(signupButton);
-        signupPanel.add(Box.createRigidArea(new Dimension(0, 10)));
+        signupPanel.add(Box.createRigidArea(new Dimension(0, 20)));
         signupPanel.add(backButton);
         signupPanel.add(Box.createVerticalGlue());
 
@@ -208,7 +207,7 @@ public class GraphicalUI {
         mainPanel.setBackground(new Color(245, 245, 245));
 
         JPanel buttonPanel = new JPanel();
-        buttonPanel.setLayout(new FlowLayout());
+        buttonPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 30, 30));
         buttonPanel.setBackground(new Color(245, 245, 245));
 
         JButton sendButton = createStyledButton("Send", e -> showSendPanel());
@@ -226,7 +225,7 @@ public class GraphicalUI {
         buttonPanel.add(forwardButton);
         buttonPanel.add(logoutButton);
 
-        mainPanel.add(buttonPanel, BorderLayout.NORTH);
+        mainPanel.add(buttonPanel, BorderLayout.CENTER);
         mainFrame.getContentPane().removeAll();
         mainFrame.add(mainPanel, BorderLayout.CENTER);
         mainFrame.revalidate();
@@ -237,34 +236,34 @@ public class GraphicalUI {
         JPanel sendPanel = new JPanel();
         sendPanel.setLayout(new BoxLayout(sendPanel, BoxLayout.Y_AXIS));
         sendPanel.setBackground(new Color(50, 50, 50));
-        sendPanel.setBorder(new EmptyBorder(30, 30, 30, 30));
+        sendPanel.setBorder(new EmptyBorder(50, 50, 50, 50));
 
         JLabel recipientsLabel = new JLabel("Recipient(s) (comma separated):");
         recipientsLabel.setForeground(Color.WHITE);
-        recipientsLabel.setFont(new Font("Segoe UI", Font.PLAIN, 16));
+        recipientsLabel.setFont(new Font("Segoe UI", Font.PLAIN, 20));
         recipientsLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
         JTextField recipientsField = new JTextField();
-        recipientsField.setFont(new Font("Segoe UI", Font.PLAIN, 16));
-        recipientsField.setMaximumSize(new Dimension(300, 30));
+        recipientsField.setFont(new Font("Segoe UI", Font.PLAIN, 20));
+        recipientsField.setMaximumSize(new Dimension(600, 50));
 
         JLabel subjectLabel = new JLabel("Subject:");
         subjectLabel.setForeground(Color.WHITE);
-        subjectLabel.setFont(new Font("Segoe UI", Font.PLAIN, 16));
+        subjectLabel.setFont(new Font("Segoe UI", Font.PLAIN, 20));
         subjectLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
         JTextField subjectField = new JTextField();
-        subjectField.setFont(new Font("Segoe UI", Font.PLAIN, 16));
-        subjectField.setMaximumSize(new Dimension(300, 30));
+        subjectField.setFont(new Font("Segoe UI", Font.PLAIN, 20));
+        subjectField.setMaximumSize(new Dimension(600, 50));
 
         JLabel bodyLabel = new JLabel("Body:");
         bodyLabel.setForeground(Color.WHITE);
-        bodyLabel.setFont(new Font("Segoe UI", Font.PLAIN, 16));
+        bodyLabel.setFont(new Font("Segoe UI", Font.PLAIN, 20));
         bodyLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
         JTextArea bodyArea = new JTextArea();
-        bodyArea.setFont(new Font("Segoe UI", Font.PLAIN, 16));
+        bodyArea.setFont(new Font("Segoe UI", Font.PLAIN, 20));
         bodyArea.setLineWrap(true);
         bodyArea.setWrapStyleWord(true);
         JScrollPane bodyScroll = new JScrollPane(bodyArea);
-        bodyScroll.setMaximumSize(new Dimension(300, 150));
+        bodyScroll.setMaximumSize(new Dimension(600, 300));
 
         JButton sendButton = createStyledButton("Send", e -> {
             try {
@@ -284,19 +283,19 @@ public class GraphicalUI {
 
         sendPanel.add(Box.createVerticalGlue());
         sendPanel.add(recipientsLabel);
-        sendPanel.add(Box.createRigidArea(new Dimension(0, 10)));
-        sendPanel.add(recipientsField);
-        sendPanel.add(Box.createRigidArea(new Dimension(0, 10)));
-        sendPanel.add(subjectLabel);
-        sendPanel.add(Box.createRigidArea(new Dimension(0, 10)));
-        sendPanel.add(subjectField);
-        sendPanel.add(Box.createRigidArea(new Dimension(0, 10)));
-        sendPanel.add(bodyLabel);
-        sendPanel.add(Box.createRigidArea(new Dimension(0, 10)));
-        sendPanel.add(bodyScroll);
         sendPanel.add(Box.createRigidArea(new Dimension(0, 20)));
+        sendPanel.add(recipientsField);
+        sendPanel.add(Box.createRigidArea(new Dimension(0, 20)));
+        sendPanel.add(subjectLabel);
+        sendPanel.add(Box.createRigidArea(new Dimension(0, 20)));
+        sendPanel.add(subjectField);
+        sendPanel.add(Box.createRigidArea(new Dimension(0, 20)));
+        sendPanel.add(bodyLabel);
+        sendPanel.add(Box.createRigidArea(new Dimension(0, 20)));
+        sendPanel.add(bodyScroll);
+        sendPanel.add(Box.createRigidArea(new Dimension(0, 40)));
         sendPanel.add(sendButton);
-        sendPanel.add(Box.createRigidArea(new Dimension(0, 10)));
+        sendPanel.add(Box.createRigidArea(new Dimension(0, 20)));
         sendPanel.add(backButton);
         sendPanel.add(Box.createVerticalGlue());
 
@@ -310,7 +309,7 @@ public class GraphicalUI {
         JPanel viewPanel = new JPanel();
         viewPanel.setLayout(new BoxLayout(viewPanel, BoxLayout.Y_AXIS));
         viewPanel.setBackground(new Color(50, 50, 50));
-        viewPanel.setBorder(new EmptyBorder(30, 30, 30, 30));
+        viewPanel.setBorder(new EmptyBorder(50, 50, 50, 50));
 
         JButton allEmailsButton = createStyledButton("All Emails", e -> {
             List<Email> emails = services.getAllEmails(currentUser.getEmail());
@@ -327,15 +326,21 @@ public class GraphicalUI {
         JButton codeButton = createStyledButton("Read by Code", e -> showReadByCodePanel());
         JButton backButton = createStyledButton("Back", e -> showMainPanel());
 
+        allEmailsButton.setPreferredSize(new Dimension(300, 60));
+        unreadEmailsButton.setPreferredSize(new Dimension(300, 60));
+        sentEmailsButton.setPreferredSize(new Dimension(300, 60));
+        codeButton.setPreferredSize(new Dimension(300, 60));
+        backButton.setPreferredSize(new Dimension(300, 60));
+
         viewPanel.add(Box.createVerticalGlue());
         viewPanel.add(allEmailsButton);
-        viewPanel.add(Box.createRigidArea(new Dimension(0, 10)));
+        viewPanel.add(Box.createRigidArea(new Dimension(0, 20)));
         viewPanel.add(unreadEmailsButton);
-        viewPanel.add(Box.createRigidArea(new Dimension(0, 10)));
+        viewPanel.add(Box.createRigidArea(new Dimension(0, 20)));
         viewPanel.add(sentEmailsButton);
-        viewPanel.add(Box.createRigidArea(new Dimension(0, 10)));
+        viewPanel.add(Box.createRigidArea(new Dimension(0, 20)));
         viewPanel.add(codeButton);
-        viewPanel.add(Box.createRigidArea(new Dimension(0, 10)));
+        viewPanel.add(Box.createRigidArea(new Dimension(0, 20)));
         viewPanel.add(backButton);
         viewPanel.add(Box.createVerticalGlue());
 
@@ -371,15 +376,15 @@ public class GraphicalUI {
         JPanel codePanel = new JPanel();
         codePanel.setLayout(new BoxLayout(codePanel, BoxLayout.Y_AXIS));
         codePanel.setBackground(new Color(50, 50, 50));
-        codePanel.setBorder(new EmptyBorder(30, 30, 30, 30));
+        codePanel.setBorder(new EmptyBorder(50, 50, 50, 50));
 
         JLabel codeLabel = new JLabel("Email Code:");
         codeLabel.setForeground(Color.WHITE);
-        codeLabel.setFont(new Font("Segoe UI", Font.PLAIN, 16));
+        codeLabel.setFont(new Font("Segoe UI", Font.PLAIN, 20));
         codeLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
         JTextField codeField = new JTextField();
-        codeField.setFont(new Font("Segoe UI", Font.PLAIN, 16));
-        codeField.setMaximumSize(new Dimension(300, 30));
+        codeField.setFont(new Font("Segoe UI", Font.PLAIN, 20));
+        codeField.setMaximumSize(new Dimension(500, 50));
 
         JButton readButton = createStyledButton("Read", e -> {
             try {
@@ -399,11 +404,11 @@ public class GraphicalUI {
 
         codePanel.add(Box.createVerticalGlue());
         codePanel.add(codeLabel);
-        codePanel.add(Box.createRigidArea(new Dimension(0, 10)));
-        codePanel.add(codeField);
         codePanel.add(Box.createRigidArea(new Dimension(0, 20)));
+        codePanel.add(codeField);
+        codePanel.add(Box.createRigidArea(new Dimension(0, 40)));
         codePanel.add(readButton);
-        codePanel.add(Box.createRigidArea(new Dimension(0, 10)));
+        codePanel.add(Box.createRigidArea(new Dimension(0, 20)));
         codePanel.add(backButton);
         codePanel.add(Box.createVerticalGlue());
 
@@ -417,26 +422,26 @@ public class GraphicalUI {
         JPanel replyPanel = new JPanel();
         replyPanel.setLayout(new BoxLayout(replyPanel, BoxLayout.Y_AXIS));
         replyPanel.setBackground(new Color(50, 50, 50));
-        replyPanel.setBorder(new EmptyBorder(30, 30, 30, 30));
+        replyPanel.setBorder(new EmptyBorder(50, 50, 50, 50));
 
         JLabel codeLabel = new JLabel("Email Code:");
         codeLabel.setForeground(Color.WHITE);
-        codeLabel.setFont(new Font("Segoe UI", Font.PLAIN, 16));
+        codeLabel.setFont(new Font("Segoe UI", Font.PLAIN, 20));
         codeLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
         JTextField codeField = new JTextField();
-        codeField.setFont(new Font("Segoe UI", Font.PLAIN, 16));
-        codeField.setMaximumSize(new Dimension(300, 30));
+        codeField.setFont(new Font("Segoe UI", Font.PLAIN, 20));
+        codeField.setMaximumSize(new Dimension(500, 50));
 
         JLabel bodyLabel = new JLabel("Body:");
         bodyLabel.setForeground(Color.WHITE);
-        bodyLabel.setFont(new Font("Segoe UI", Font.PLAIN, 16));
+        bodyLabel.setFont(new Font("Segoe UI", Font.PLAIN, 20));
         bodyLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
         JTextArea bodyArea = new JTextArea();
-        bodyArea.setFont(new Font("Segoe UI", Font.PLAIN, 16));
+        bodyArea.setFont(new Font("Segoe UI", Font.PLAIN, 20));
         bodyArea.setLineWrap(true);
         bodyArea.setWrapStyleWord(true);
         JScrollPane bodyScroll = new JScrollPane(bodyArea);
-        bodyScroll.setMaximumSize(new Dimension(300, 150));
+        bodyScroll.setMaximumSize(new Dimension(500, 300));
 
         JButton replyButton = createStyledButton("Reply", e -> {
             try {
@@ -454,15 +459,15 @@ public class GraphicalUI {
 
         replyPanel.add(Box.createVerticalGlue());
         replyPanel.add(codeLabel);
-        replyPanel.add(Box.createRigidArea(new Dimension(0, 10)));
-        replyPanel.add(codeField);
-        replyPanel.add(Box.createRigidArea(new Dimension(0, 10)));
-        replyPanel.add(bodyLabel);
-        replyPanel.add(Box.createRigidArea(new Dimension(0, 10)));
-        replyPanel.add(bodyScroll);
         replyPanel.add(Box.createRigidArea(new Dimension(0, 20)));
+        replyPanel.add(codeField);
+        replyPanel.add(Box.createRigidArea(new Dimension(0, 20)));
+        replyPanel.add(bodyLabel);
+        replyPanel.add(Box.createRigidArea(new Dimension(0, 20)));
+        replyPanel.add(bodyScroll);
+        replyPanel.add(Box.createRigidArea(new Dimension(0, 40)));
         replyPanel.add(replyButton);
-        replyPanel.add(Box.createRigidArea(new Dimension(0, 10)));
+        replyPanel.add(Box.createRigidArea(new Dimension(0, 20)));
         replyPanel.add(backButton);
         replyPanel.add(Box.createVerticalGlue());
 
@@ -476,23 +481,23 @@ public class GraphicalUI {
         JPanel forwardPanel = new JPanel();
         forwardPanel.setLayout(new BoxLayout(forwardPanel, BoxLayout.Y_AXIS));
         forwardPanel.setBackground(new Color(50, 50, 50));
-        forwardPanel.setBorder(new EmptyBorder(30, 30, 30, 30));
+        forwardPanel.setBorder(new EmptyBorder(50, 50, 50, 50));
 
         JLabel codeLabel = new JLabel("Email Code:");
         codeLabel.setForeground(Color.WHITE);
-        codeLabel.setFont(new Font("Segoe UI", Font.PLAIN, 16));
+        codeLabel.setFont(new Font("Segoe UI", Font.PLAIN, 20));
         codeLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
         JTextField codeField = new JTextField();
-        codeField.setFont(new Font("Segoe UI", Font.PLAIN, 16));
-        codeField.setMaximumSize(new Dimension(300, 30));
+        codeField.setFont(new Font("Segoe UI", Font.PLAIN, 20));
+        codeField.setMaximumSize(new Dimension(500, 50));
 
         JLabel recipientsLabel = new JLabel("Recipient(s) (comma separated):");
         recipientsLabel.setForeground(Color.WHITE);
-        recipientsLabel.setFont(new Font("Segoe UI", Font.PLAIN, 16));
+        recipientsLabel.setFont(new Font("Segoe UI", Font.PLAIN, 20));
         recipientsLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
         JTextField recipientsField = new JTextField();
-        recipientsField.setFont(new Font("Segoe UI", Font.PLAIN, 16));
-        recipientsField.setMaximumSize(new Dimension(300, 30));
+        recipientsField.setFont(new Font("Segoe UI", Font.PLAIN, 20));
+        recipientsField.setMaximumSize(new Dimension(500, 50));
 
         JButton forwardButton = createStyledButton("Forward", e -> {
             try {
@@ -511,15 +516,15 @@ public class GraphicalUI {
 
         forwardPanel.add(Box.createVerticalGlue());
         forwardPanel.add(codeLabel);
-        forwardPanel.add(Box.createRigidArea(new Dimension(0, 10)));
-        forwardPanel.add(codeField);
-        forwardPanel.add(Box.createRigidArea(new Dimension(0, 10)));
-        forwardPanel.add(recipientsLabel);
-        forwardPanel.add(Box.createRigidArea(new Dimension(0, 10)));
-        forwardPanel.add(recipientsField);
         forwardPanel.add(Box.createRigidArea(new Dimension(0, 20)));
+        forwardPanel.add(codeField);
+        forwardPanel.add(Box.createRigidArea(new Dimension(0, 20)));
+        forwardPanel.add(recipientsLabel);
+        forwardPanel.add(Box.createRigidArea(new Dimension(0, 20)));
+        forwardPanel.add(recipientsField);
+        forwardPanel.add(Box.createRigidArea(new Dimension(0, 40)));
         forwardPanel.add(forwardButton);
-        forwardPanel.add(Box.createRigidArea(new Dimension(0, 10)));
+        forwardPanel.add(Box.createRigidArea(new Dimension(0, 20)));
         forwardPanel.add(backButton);
         forwardPanel.add(Box.createVerticalGlue());
 
@@ -536,22 +541,22 @@ public class GraphicalUI {
                 Graphics2D g2 = (Graphics2D) g.create();
                 g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
                 g2.setColor(getBackground());
-                g2.fillRoundRect(0, 0, getWidth(), getHeight(), 10, 10);
+                g2.fillRoundRect(0, 0, getWidth(), getHeight(), 15, 15);
                 super.paintComponent(g2);
                 g2.dispose();
             }
         };
-        button.setFont(new Font("Segoe UI", Font.BOLD, 16));
+        button.setFont(new Font("Segoe UI", Font.BOLD, 20));
         button.setForeground(Color.WHITE);
-        button.setBackground(new Color(25, 118, 210)); // آبی تیره
+        button.setBackground(new Color(25, 118, 210));
         button.setFocusPainted(false);
-        button.setBorder(new EmptyBorder(10, 20, 10, 20));
+        button.setBorder(new EmptyBorder(15, 30, 15, 30));
         button.setContentAreaFilled(false);
         button.setOpaque(false);
         button.addMouseListener(new java.awt.event.MouseAdapter() {
             @Override
             public void mouseEntered(java.awt.event.MouseEvent e) {
-                button.setBackground(new Color(66, 165, 245)); // آبی روشن برای هاور
+                button.setBackground(new Color(66, 165, 245));
             }
 
             @Override
@@ -561,11 +566,10 @@ public class GraphicalUI {
         });
         button.addActionListener(action);
         button.setAlignmentX(Component.CENTER_ALIGNMENT);
-        button.setMaximumSize(new Dimension(200, 40));
+        button.setMaximumSize(new Dimension(400, 70));
         return button;
     }
 
     public void start() {
-        // UI is already initialized and visible
     }
 }

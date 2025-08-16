@@ -10,19 +10,16 @@ public class AuthService {
     private User currentUser;
 
     public boolean register(String name, String email, String password) {
-        // Validate password length
         if (password.length() < 8) {
             throw new IllegalArgumentException("Password must be at least 8 characters long.");
         }
 
         String formattedEmail = Utils.formatEmail(email);
 
-        // Check if email already exists
         if (users.containsKey(formattedEmail)) {
             throw new IllegalArgumentException("Email already exists. Please choose another one.");
         }
 
-        // Create new user
         User newUser = new User(name, formattedEmail, password);
         users.put(formattedEmail, newUser);
         return true;

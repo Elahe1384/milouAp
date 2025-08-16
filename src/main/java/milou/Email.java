@@ -16,15 +16,16 @@ public class Email {
     @Column(name = "sender", nullable = false)
     private String sender;
 
-    @Column(name = "recipients", nullable = false)
-    private String recipientsStr;  // ذخیره لیست به صورت String با کاما جدا شده (e.g., "email1,email2")
+    @Column(name = "recipients", nullable = false, columnDefinition = "TEXT")
+    private String recipientsStr;
 
     @Column(name = "subject", nullable = false)
     private String subject;
 
-    @Column(name = "body", nullable = false)
+    @Column(name = "body", nullable = false, columnDefinition = "TEXT")
     private String body;
 
+    @Temporal(TemporalType.DATE)
     @Column(name = "date", nullable = false)
     private Date date;
 
@@ -37,7 +38,7 @@ public class Email {
     @Column(name = "is_forward")
     private boolean isForward;
 
-    public Email() {}  // سازنده خالی برای Hibernate الزامی است
+    public Email() {}
 
     public Email(String sender, List<String> recipients, String subject, String body) {
         this.id = Utils.generateRandomId(6);
@@ -50,20 +51,18 @@ public class Email {
         this.isForward = false;
     }
 
-    // For replies
     public Email(String sender, List<String> recipients, String subject, String body, String originalEmailId) {
         this(sender, recipients, subject, body);
         this.originalEmailId = originalEmailId;
         this.isReply = true;
     }
 
-    // For forwards
     public Email(String sender, List<String> recipients, String subject, String body, String originalEmailId, boolean isForward) {
-        this(sender, recipients, subject, body, originalEmailId);
+        this(sender, recipients, subject, body);
+        this.originalEmailId = originalEmailId;
         this.isForward = isForward;
     }
 
-    // Getters and setters
     public String getId() { return id; }
     public void setId(String id) { this.id = id; }
 

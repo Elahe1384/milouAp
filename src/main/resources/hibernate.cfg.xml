@@ -6,23 +6,18 @@
 <hibernate-configuration>
     <session-factory>
 
-        <!-- کانکشن دیتابیس -->
         <property name="hibernate.connection.driver_class">org.mariadb.jdbc.Driver</property>
         <property name="hibernate.connection.url">jdbc:mariadb://localhost:3306/finalMilou</property>
         <property name="hibernate.connection.username">root</property>
         <property name="hibernate.connection.password"></property>
 
-        <!-- دیالکت برای MariaDB -->
         <property name="hibernate.dialect">org.hibernate.dialect.MariaDBDialect</property>
 
-        <!-- ایجاد خودکار جداول -->
         <property name="hibernate.hbm2ddl.auto">update</property>
 
-        <!-- نمایش SQL ها در کنسول -->
         <property name="hibernate.show_sql">true</property>
         <property name="hibernate.format_sql">true</property>
 
-        <!-- کلاس‌های Entity -->
         <mapping class="milou.User"/>
         <mapping class="milou.Email"/>
 

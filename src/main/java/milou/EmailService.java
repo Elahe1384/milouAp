@@ -23,12 +23,10 @@ public class EmailService {
             throw new IllegalStateException("You must be logged in to send emails.");
         }
 
-        // Format recipient emails and validate
         List<String> formattedRecipients = recipients.stream()
                 .map(Utils::formatEmail)
                 .collect(Collectors.toList());
 
-        // Create and store the email
         Email email = new Email(sender.getEmail(), formattedRecipients, subject, body);
         emails.put(email.getId(), email);
         return email;
@@ -45,20 +43,17 @@ public class EmailService {
             throw new IllegalArgumentException("Email not found.");
         }
 
-        // Check if current user is a recipient of the original email
         if (!originalEmail.getRecipients().contains(sender.getEmail()) &&
                 !originalEmail.getSender().equals(sender.getEmail())) {
             throw new IllegalArgumentException("You cannot reply to this email.");
         }
 
-        // Create recipients list (original sender + all recipients except current user)
         List<String> recipients = new ArrayList<>();
         recipients.add(originalEmail.getSender());
         recipients.addAll(originalEmail.getRecipients().stream()
                 .filter(r -> !r.equals(sender.getEmail()))
                 .collect(Collectors.toList()));
 
-        // Create reply email
         Email reply = new Email(
                 sender.getEmail(),
                 recipients,
@@ -81,18 +76,15 @@ public class EmailService {
             throw new IllegalArgumentException("Email not found.");
         }
 
-        // Check if current user is a recipient of the original email
         if (!originalEmail.getRecipients().contains(sender.getEmail()) &&
                 !originalEmail.getSender().equals(sender.getEmail())) {
             throw new IllegalArgumentException("You cannot forward this email.");
         }
 
-        // Format new recipients
         List<String> formattedRecipients = newRecipients.stream()
                 .map(Utils::formatEmail)
                 .collect(Collectors.toList());
 
-        // Create forwarded email
         Email forwarded = new Email(
                 sender.getEmail(),
                 formattedRecipients,
